@@ -46,7 +46,7 @@ npm run portable
 # 打开 dist/chordharbor.html
 ```
 
-可选的浏览器验收需要 Node 能加载 `playwright-core`，并将环境变量 `BROWSER_EXE` 指向本机 Chromium 系浏览器。测试使用离线浏览器上下文，输出截图、两份 PDF、WAV、JSON 工程及测试报告。
+可选的浏览器验收需要 Node 能加载 `playwright-core`，并将环境变量 `BROWSER_EXE` 指向本机 Chromium 系浏览器。测试使用离线浏览器上下文，输出截图、三份 PDF、WAV、JSON 工程及测试报告。
 
 ```sh
 node tests/browser.cjs index.html dist/qa-source

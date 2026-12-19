@@ -46,7 +46,7 @@ npm run portable
 # Open dist/chordharbor.html
 ```
 
-For browser QA, make `playwright-core` available to Node and set `BROWSER_EXE` to an installed Chromium-family browser. The optional suite uses a temporary profile and a browser context in offline mode. It writes screenshots, two PDF sheets, a WAV, a JSON song and a machine-readable report to the output directory.
+For browser QA, make `playwright-core` available to Node and set `BROWSER_EXE` to an installed Chromium-family browser. The optional suite uses a temporary profile and a browser context in offline mode. It writes screenshots, three PDF sheets, a WAV, a JSON song and a machine-readable report to the output directory.
 
 ```sh
 node tests/browser.cjs index.html dist/qa-source

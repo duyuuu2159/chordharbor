@@ -119,6 +119,7 @@ async function main() {
     assert.equal(await page.locator("vite-error-overlay, nextjs-portal").count(), 0);
     await shot("desktop-zh");
     await sheet("harbor");
+    assert.equal(await page.locator("#paper .large section").count(), 4);
     await page.setViewportSize(phone);
     await shot("mobile-zh");
     await layout(page, "zh");
@@ -203,6 +204,10 @@ async function main() {
     assert.equal(await page.locator("#add").count(),0);
     await layout(page, "extended");
     await sheet("twelve");
+    assert.equal(await page.locator("#paper .compact section").count(), 12);
+    await edit("C G/B Am7 F Dm7 Em7 Am G7 C");
+    await sheet("nine");
+    assert.equal(await page.locator("#paper .medium section").count(), 9);
     await click("edit");
     await page.fill("#text","C G/B");
     await click("raise");

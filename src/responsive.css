@@ -182,4 +182,10 @@
   #paper b { font-size: 12pt; }
   #paper code { font-size: 10pt; }
   #paper .diagram { width: 37mm; }
+  #paper .medium .diagram { width: 47mm; }
+  #paper > div.large { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6mm; }
+  #paper .large section { padding: 6mm 2mm; gap: 4mm; }
+  #paper .large b { font-size: 15pt; }
+  #paper .large code { font-size: 12pt; }
+  #paper .large .diagram { width: 67mm; }
 }

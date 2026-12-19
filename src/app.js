@@ -353,9 +353,10 @@
   function paper() {
     const sheet = song.steps.map((bar, i) => `<section><b>${number(i+1)} ${H.pretty(bar.spec.symbol)}</b>
       ${Draw.diagram(bar, left)}<code>${bar.shape.code}</code></section>`);
+    const size = song.steps.length <= 4 ? "large" : song.steps.length <= 9 ? "medium" : "compact";
     $("paper").innerHTML = `<h1>ChordHarbor</h1>
       <p>${t("tuning")} · E A D G B E　 /　${song.bpm} BPM　 /　${t(song.pattern)}　 /　4⁄4${left ? "　 /　"+t("left") : ""}</p>
-      <div>${sheet.join("")}</div><p>${t("lowHigh")}</p>`;
+      <div class="${size}">${sheet.join("")}</div><p>${t("lowHigh")}</p>`;
   }
   function key(event) {
     if ($("modal").open || event.defaultPrevented) return;
