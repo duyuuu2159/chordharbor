@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10382f">
+  <meta name="description" content="Explore guitar voicings, find smooth transitions and practice a progression. Offline, with no account.">
+  <title>ChordHarbor · Guitar voicings</title>
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/responsive.css">
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <h1><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#113b32"/><path d="M7 23l7-11 8 20 8-20 7 11" stroke="#ff946e" fill="none" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/></svg>ChordHarbor</h1>
+      <nav>
+        <button id="help" data-label="help"><i data-icon="help"></i><span class="optional" data-t="help"></span></button>
+        <button id="left" aria-pressed="false" data-label="left"><i data-icon="flip"></i><span class="optional" data-t="left"></span></button>
+        <button id="lang" data-label="language"></button>
+        <button id="file" class="filled" data-label="files"><i data-icon="file"></i><span class="optional" data-t="files"></span></button>
+      </nav>
+    </header>
+    <noscript>Please enable JavaScript to use ChordHarbor.</noscript>
+    <main>
+      <section class="console" data-label="console">
+        <div class="inspector">
+          <div class="identity">
+            <h2 id="symbol" aria-live="polite"></h2>
+            <div id="tones"></div>
+          </div>
+          <div class="parameters">
+            <label><span data-t="root"></span><span class="select"><select id="root"></select><i data-icon="down"></i></span></label>
+            <label><span data-t="quality"></span><span class="select"><select id="type"></select><i data-icon="down"></i></span></label>
+            <label><span data-t="bass"></span><span class="select"><select id="bass"></select><i data-icon="down"></i></span></label>
+            <div class="switchbox">
+              <span data-t="shape"></span>
+              <div class="switcher">
+                <button id="back" data-label="prevShape"><i data-icon="prev"></i></button>
+                <button id="index" data-label="allShapes"></button>
+                <button id="forward" data-label="nextShape"><i data-icon="next"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="audition">
+            <button id="preview" class="accent"><i data-icon="sound"></i><span data-t="preview"></span></button>
+            <button id="pin" aria-pressed="false" data-label="pinExplain"><i data-icon="unlock"></i><span data-t="pin"></span></button>
+          </div>
+        </div>
+        <div class="neck">
+          <div class="tuning">
+            <span><span data-t="tuning"></span><b>E A D G B E</b></span>
+            <div class="segmented">
+              <button id="notes" aria-pressed="true" data-t="notes"></button>
+              <button id="degrees" aria-pressed="false" data-t="degrees"></button>
+            </div>
+          </div>
+          <div id="board"></div>
+          <div class="legend">
+            <span><b class="circle"></b><span data-t="legendRoot"></span></span>
+            <span><b class="circle tone"></b><span data-t="legendTone"></span></span>
+            <span><b class="ghost"></b><span data-t="ghost"></span></span>
+            <span><i data-icon="close"></i><span data-t="mute"></span></span>
+            <button id="lookup" data-label="find"><i data-icon="search"></i><code id="code"></code></button>
+          </div>
+        </div>
+      </section>
+      <section class="sequence" aria-labelledby="sequenceTitle">
+        <div class="transport">
+          <div class="group">
+            <h2 id="sequenceTitle" data-t="sequence"></h2>
+            <button class="icon" id="undo" data-label="undo"><i data-icon="undo"></i></button>
+            <button class="icon" id="redo" data-label="redo"><i data-icon="redo"></i></button>
+            <button id="edit" data-label="edit"><i data-icon="pencil"></i><span class="optional" data-t="edit"></span></button>
+          </div>
+          <div class="group playback">
+            <button id="smooth" data-label="smooth"><i data-icon="route"></i><span data-t="smooth"></span></button>
+            <span class="select pale"><select id="pattern" data-label="pattern"><option value="strum" data-t="strum"></option><option value="pick" data-t="pick"></option></select><i data-icon="down"></i></span>
+            <label class="bpm"><input id="bpm" type="number" inputmode="numeric" min="52" max="168" step="1" value="88" data-label="tempo"> BPM</label>
+            <button id="play" class="filled" data-label="play"><i data-icon="play"></i><span data-t="play"></span></button>
+          </div>
+        </div>
+        <div id="cards"></div>
+        <div class="arrange">
+          <button id="earlier" data-label="earlier"><i data-icon="left"></i><span data-t="earlier"></span></button>
+          <button id="later" data-label="later"><span data-t="later"></span><i data-icon="right"></i></button>
+          <button id="remove" data-label="remove"><i data-icon="trash"></i><span data-t="remove"></span></button>
+          <span id="count"></span>
+        </div>
+        <p id="localHint" hidden data-t="noStore"></p>
+      </section>
+    </main>
+    <div id="paper" aria-hidden="true"></div>
+  </div>
+  <dialog id="modal" aria-labelledby="dialogTitle">
+    <div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" class="icon" data-label="close"><i data-icon="close"></i></button></div>
+    <div id="manual" hidden>
+      <h3 data-t="how1"></h3><p data-t="guidance1"></p>
+      <h3 data-t="how2"></h3><p data-t="guidance2"></p>
+      <h3 data-t="how3"></h3><p data-t="guidance3"></p>
+      <h3 data-t="how4"></h3><p data-t="guidance4"></p>
+      <p data-t="shortcuts" class="fine"></p>
+    </div>
+    <form id="editor" hidden>
+      <label for="text" data-t="words"></label>
+      <textarea id="text" rows="3" spellcheck="false" maxlength="512" autocapitalize="off" autocomplete="off" placeholder="Cmaj7 Am7 Dm7 G7"></textarea>
+      <div class="transpose">
+        <span data-t="transpose"></span>
+        <button type="button" id="lower" data-label="lower">−1</button>
+        <button type="button" id="raise" data-label="raise">+1</button>
+      </div>
+      <p data-t="format" class="fine"></p>
+      <code id="syntax"></code>
+      <div class="examples" id="examples"></div>
+      <p class="error" id="editError" role="alert"></p>
+      <div class="formBar"><button type="button" id="demo" data-t="demo"></button><button type="submit" id="apply" class="filled" data-t="apply"></button></div>
+    </form>
+    <div id="finder" hidden>
+      <label for="frets" data-t="code"></label>
+      <input type="text" id="frets" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="x 3 2 0 1 0">
+      <p class="fine" data-t="fretHint"></p>
+      <div id="matches" aria-live="polite"></div>
+    </div>
+    <div id="gallery" hidden>
+      <div id="shapes"></div>
+      <div class="pagination">
+        <button id="pagePrev" data-label="prevPage"><i data-icon="prev"></i></button>
+        <code id="page"></code>
+        <button id="pageNext" data-label="nextPage"><i data-icon="next"></i></button>
+      </div>
+    </div>
+    <div id="files" hidden>
+      <button id="save"><i data-icon="download"></i><span data-t="save"></span></button>
+      <button id="load"><i data-icon="file"></i><span data-t="load"></span></button>
+      <input id="upload" type="file" accept=".json,application/json" hidden>
+      <button id="wav"><i data-icon="sound"></i><span data-t="wav"></span></button>
+      <button id="print"><i data-icon="print"></i><span data-t="print"></span></button>
+      <p data-t="privacy" class="fine"></p>
+      <p id="fileError" class="error" role="alert"></p>
+    </div>
+  </dialog>
+  <output id="status" aria-live="polite" aria-atomic="true"></output>
+  <script src="src/voicings.js"></script>
+  <script src="src/strings.js"></script>
+  <script src="src/instrument.js"></script>
+  <script src="src/labels.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "chordharbor",
+  "version": "1.0.0",
+  "description": "Offline guitar voicing explorer, progression optimizer and practice player.",
+  "license": "MIT",
+  "main": "src/voicings.js",
+  "files": ["src/", "index.html", "tools/", "docs/", "tests/", "examples/", "README.zh-CN.md"],
+  "scripts": {
+    "test": "node --test tests/voicings.test.cjs tests/instrument.test.cjs tests/strings.test.cjs",
+    "portable": "node tools/inline.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["guitar", "music", "offline", "voicing", "fretboard"]
+}
