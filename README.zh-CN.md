@@ -1,10 +1,12 @@
 # ChordHarbor · 吉他和弦工坊
 
-[English](README.md) · [模型与算法](docs/model.md) · [示例工程](examples/harbor.json) · [MIT 许可证](LICENSE)
+[English](README.md) · [模型与算法](docs/model.zh-CN.md) · [示例工程](examples/harbor.json) · [MIT 许可证](LICENSE)
 
 **从和弦名找指型，也能从手上的指型反查和弦。** 选好一串和弦后，还可以试试怎样换把更省力。标准六弦吉他，完全离线，无需登录、安装依赖或下载音源。
 
 ![中文版指板、指型与和弦进行](docs/desktop-zh.png)
+
+**指定启动语言。** 把同一条和弦进行发给不同语言的同学时，可指定演示语言。打开链接不会改写已存的界面偏好；按语言键才会记住新选择。 在浏览器地址栏给文件名加 `?lang=zh-CN`（例如 `chordharbor.html?lang=zh-CN`）或 `?lang=en`。不带参数时沿用原来的选择方式，打开后仍可切换。
 
 ## 一分钟体验
 
@@ -38,7 +40,7 @@
 
 ## 开发和验证
 
-只有开发和制作单文件需要 Node.js 20+。以下命令不需要先安装依赖：
+只有开发和制作单文件需要 Node.js 20+。以下命令不需要先安装依赖。GitHub Actions 会在 Ubuntu 与 Windows 上，使用 Node 20、22、24 执行测试并验证便携构建：
 
 ```sh
 npm test

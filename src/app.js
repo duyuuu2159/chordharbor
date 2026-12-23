@@ -7,7 +7,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const undo = [], redo = [];
   const pageSize = 12;
-  let zh = navigator.language.startsWith("zh"), left = false, degree = false;
+  let zh = navigator.language.startsWith("zh"), preferredZh = zh, left = false, degree = false;
   let active = 0, page = 0, notice;
   let song = example();
   let context, source, playStart, frame, running = -1, ticket = 0;
@@ -34,12 +34,15 @@
         if (typeof saved.zh === "boolean") zh = saved.zh;
       }
     } catch { $("localHint").hidden = false; }
-    const language = new URLSearchParams(location.search).get("lang");
-    if (language === "zh" || language === "en") zh = language === "zh";
+    const linkedLocale = new URLSearchParams(location.search).get("lang")?.toLowerCase();
+    const linkedLanguage = ["zh", "zh-cn", "zh-hans"].includes(linkedLocale) ? "zh"
+      : linkedLocale === "en" ? "en" : null;
+    preferredZh = zh;
+    if (linkedLanguage) zh = linkedLanguage === "zh";
   }
   function persist() {
     try {
-      localStorage.setItem(storageKey, JSON.stringify({song:H.save(song), active, left, degree, zh}));
+      localStorage.setItem(storageKey, JSON.stringify({song:H.save(song), active, left, degree, zh:preferredZh}));
       $("localHint").hidden = true;
     } catch { $("localHint").hidden = false; }
   }
@@ -379,7 +382,7 @@
     document.querySelectorAll("[data-icon]").forEach(node => node.innerHTML = icon(node.dataset.icon));
     on("help", () => openDialog("manual", t("help")));
     on("left", () => { stop(); left = !left; render(); });
-    on("lang", () => { stop(); message(""); zh = !zh; localize(); render(); });
+    on("lang", () => { stop(); message(""); zh = !zh; preferredZh = zh; localize(); render(); });
     on("file", () => { $("fileError").textContent = ""; openDialog("files", t("files")); });
     on("close", () => $("modal").close());
     on("save", () => download(H.save(song) + "\n", "json", "application/json"));

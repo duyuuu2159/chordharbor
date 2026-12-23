@@ -6,6 +6,8 @@ Find a guitar chord by name **or by the frets under your fingers**, then work ou
 
 ![The four-bar Cmaj7 Am7 Dm7 G7 example in ChordHarbor](docs/desktop.png)
 
+**Language links.** Open `chordharbor.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Play in a minute
 
 1. Download and extract the source archive. Open **`index.html`** in a modern desktop browser, keeping `src/` beside it. Or open the standalone `chordharbor.html` built below. The instrument is silent until you press a playback control.
