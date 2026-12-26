@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/chordharbor/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # ChordHarbor · 吉他和弦工坊
 
 [English](README.md) · [模型与算法](docs/model.zh-CN.md) · [示例工程](examples/harbor.json) · [MIT 许可证](LICENSE)

@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/chordharbor). This repository preserves the original versions and history.
+
 # ChordHarbor
 
 [简体中文](README.zh-CN.md) · [How the model works](docs/model.md) · [Example song](examples/harbor.json) · [MIT](LICENSE)
